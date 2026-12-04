@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "conditions": [{ "condition": "minecraft:survives_explosion" }],
+      "entries": [{ "type": "minecraft:item", "name": "sursis:payment_urn" }],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "sursis:blocks/payment_urn"
+}

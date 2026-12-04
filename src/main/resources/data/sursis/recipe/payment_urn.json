@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "D": [
+      "minecraft:cobbled_deepslate",
+      "minecraft:polished_deepslate",
+      "minecraft:deepslate_bricks"
+    ],
+    "S": "sursis:soul_shard",
+    "L": "minecraft:lantern"
+  },
+  "pattern": [
+    "DLD",
+    "DSD",
+    "DDD"
+  ],
+  "result": {
+    "id": "sursis:payment_urn"
+  }
+}

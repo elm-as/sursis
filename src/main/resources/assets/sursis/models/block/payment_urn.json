@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "sursis:block/payment_urn_top",
+    "side": "sursis:block/payment_urn_side"
+  }
+}
