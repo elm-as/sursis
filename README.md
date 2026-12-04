@@ -2,7 +2,20 @@
 
 Mod NeoForge pour Minecraft 26.2. Mourir n'est plus gratuit : la Mort te prête une vie, et il faut la rembourser en âmes.
 
-## Version 0.4 (actuelle) : Recouvreur, dossier de crédit, Salle des ventes
+## Version 1.0 (actuelle) : la Mort, les trois fins, le multijoueur
+
+- **Le Bureau de la Mort** : au fond des archives du Guichet, derrière une porte scellée. Il faut une **Convocation**, envoyée après 3 victoires contre le Recouvreur. Combat en trois phases (coups de faux, téléportations, Huissiers spectraux, sablier qui vole des cœurs). Les autres joueurs peuvent rejoindre l'audience.
+- **Trois fins**, chacune avec un titre affiché dans la liste des joueurs :
+  - **Affranchi** (Quittance finale, 300 éclats et une bonne note) : tes morts redeviennent ordinaires.
+  - **Faucheur** (vaincre la Mort) : plus de prêts, et 10 % des remboursements des autres te reviennent.
+  - **Huissier** (contrat perpétuel, dette d'au moins 200 âmes et note exécrable) : dette effacée, mais chaque mort te vaut un service au Guichet. Tu touches une commission sur les saisies.
+- **Caution solidaire** : accroupi main vide sur une Urne, tu paies la dette d'un autre joueur.
+- **Modèles propres** pour les cinq créatures (Mort, Recouvreur, huissier, Greffier, âme fugitive), avec leurs animations.
+- **Registre** en formulaire, HUD avec flèche vers l'âme fugitive, prospectus et recettes débloqués à la première mort.
+
+L'univers et la suite sont décrits dans `extras/BIBLE.md`, la liste de test dans `extras/TESTS.md`.
+
+## Version 0.4 : Recouvreur, dossier de crédit, Salle des ventes
 
 - **Le Recouvreur** : mini-boss (120 PV, armure, barre de boss) envoyé à partir de la 4e relance. Il ne vise que son débiteur, le suit d'une dimension à l'autre, se téléporte près de lui et le tire à lui avec des chaînes d'âmes (lenteur). Il patiente quand le joueur est au Guichet et s'en va si la dette est soldée. Vaincu : 30 % de la dette effacée, mais -20 au dossier. Il lâche 10 éclats et 2 Sceaux.
 - **Sceau du Recouvreur** : clic droit sur un conteneur scellé pour lever le scellé.
@@ -41,6 +54,11 @@ Mod NeoForge pour Minecraft 26.2. Mourir n'est plus gratuit : la Mort te prête 
 - `/sursis echeance` : fait expirer l'échéance tout de suite
 - `/sursis huissiers [n]` : envoie des huissiers (il faut une dette en cours)
 - `/sursis solder` : efface la dette, lève les scellés, rend les objets
+- `/sursis recouvreur` : envoie le Recouvreur
+- `/sursis credit <0-100>` : fixe la note de crédit
+- `/sursis guichet` : convocation au Guichet
+- `/sursis fin <aucune|affranchi|faucheur|huissier>` : impose une fin
+- `/sursis convocation` : donne une Convocation
 
 ## Version 0.1
 
@@ -68,10 +86,15 @@ Il faut un JDK 25 (`JAVA_HOME`).
 ```
 ./gradlew runClient     # client de test
 ./gradlew build         # jar dans build/libs/
+./gradlew runGameTestServer   # tests automatiques
+./gradlew runTour       # visite guidée en captures (monde run/saves/SursisTour requis)
 ```
 
 ## Feuille de route
 
 | Version | Contenu |
 |---|---|
-| 1.0 | Multijoueur (caution, rachat de dettes), trois fins, boss final |
+| 1.0.1 | Passe de test en jeu |
+| 1.1 | « Le Registre raconte » : l'histoire dans le jeu |
+| 1.2 | « Les Archives mortes » : une structure dans le Nether |
+| 1.3 | Finitions |
