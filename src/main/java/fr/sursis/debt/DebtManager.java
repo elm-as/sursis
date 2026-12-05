@@ -72,12 +72,15 @@ public final class DebtManager {
         if (updated.deaths() == 1) welcome(player);
     }
 
-    /** Premier prêt : le Guichet glisse un prospectus et débloque les recettes utiles pour rembourser. */
+    /** Premier prêt : débloque les recettes utiles pour rembourser. Les explications viennent du Greffier, au Guichet. */
     private static void welcome(ServerPlayer player) {
         player.awardRecipesByKey(List.of(recipe("payment_urn"), recipe("ledger")));
-        player.sendSystemMessage(Component.translatable("sursis.welcome.1").withStyle(ChatFormatting.GOLD, ChatFormatting.ITALIC));
-        player.sendSystemMessage(Component.translatable("sursis.welcome.2").withStyle(ChatFormatting.YELLOW));
-        player.sendSystemMessage(Component.translatable("sursis.welcome.3").withStyle(ChatFormatting.YELLOW));
+        // Sans convocation automatique, le prospectus reste la seule explication.
+        if (!SursisConfig.SUMMON_ON_DEATH.getAsBoolean()) {
+            player.sendSystemMessage(Component.translatable("sursis.welcome.1").withStyle(ChatFormatting.GOLD, ChatFormatting.ITALIC));
+            player.sendSystemMessage(Component.translatable("sursis.welcome.2").withStyle(ChatFormatting.YELLOW));
+            player.sendSystemMessage(Component.translatable("sursis.welcome.3").withStyle(ChatFormatting.YELLOW));
+        }
     }
 
     private static ResourceKey<Recipe<?>> recipe(String name) {

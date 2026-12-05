@@ -31,13 +31,22 @@ public final class GuichetEvents {
 
     @SubscribeEvent
     static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player) GuichetManager.applyHeartPledge(player);
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        GuichetManager.applyHeartPledge(player);
+        // Déconnecté avant d'avoir signé : le contrat l'attend toujours.
+        if (GuichetManager.isInGuichet(player) && GuichetManager.state(player).contractPending()) ArrivalScene.resume(player);
+    }
+
+    @SubscribeEvent
+    static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) ArrivalScene.stop(player);
     }
 
     @SubscribeEvent
     static void onTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         GuichetState state = GuichetManager.state(player);
+        ArrivalScene.tick(player);
         if (state.summonDue()) {
             GuichetManager.setState(player, state.withSummonDue(false));
             GuichetManager.summon(player, true);

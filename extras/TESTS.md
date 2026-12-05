@@ -35,8 +35,11 @@ que les outils ne couvrent pas (coffre scellé contre une TNT, téléportations 
 
 ## 1. Les bases (V0.1, déjà validé, juste un contrôle)
 - [ ] Dans un **monde neuf** : ramasser un éclat d'âme débloque la recette de l'Urne dans le livre de recettes.
-- [ ] Première mort : le prospectus du Guichet s'affiche, les recettes de l'Urne et du Registre sont débloquées.
-- [ ] Mourir : message de prêt, puis convocation automatique au Guichet.
+- [ ] Première mort : arrivée au Guichet, écran noir, titre « Vous êtes mort. », le Greffier explique en 5 répliques. Impossible de bouger pendant ce temps.
+- [ ] Puis le **contrat de prêt** s'ouvre : Échap ne le ferme pas, cliquer sur le Greffier le rouvre, aucun moyen de repartir sans signer.
+- [ ] Après signature : le comptoir s'ouvre, bouton « Repartir parmi les vivants ». Recettes de l'Urne et du Registre débloquées.
+- [ ] Morts suivantes : scène courte (titre avec le n° du prêt, une réplique), contrat résumé à signer.
+- [ ] Se déconnecter avant de signer, se reconnecter : le contrat revient.
 - [ ] Le HUD en haut à gauche affiche la dette, l'échéance, les éclats en poche.
 - [ ] Payer à l'Urne avec des éclats : la dette baisse.
 

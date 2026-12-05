@@ -113,6 +113,11 @@ public final class GuichetManager {
         BlockPos arrival = GuichetBuilder.ARRIVAL;
         player.teleport(new TeleportTransition(guichet, Vec3.atBottomCenterOf(arrival), Vec3.ZERO, 180f, 0f, TeleportTransition.DO_NOTHING));
         guichet.playSound(null, arrival, SoundEvents.SOUL_ESCAPE.value(), SoundSource.AMBIENT, 1.0f, 0.5f);
+        // Après une mort à crédit : scène d'arrivée, puis contrat de prêt à signer avant de pouvoir repartir.
+        if (afterDeath && ending == Ending.NONE && DebtManager.get(player).inDebt()) {
+            ArrivalScene.start(player, DebtManager.get(player).deaths() <= 1);
+            return;
+        }
         player.sendSystemMessage(Component.translatable(afterDeath && ending == Ending.SERVANT ? "sursis.guichet.arrival_shift" : "sursis.guichet.arrival")
                 .withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC));
     }
@@ -137,6 +142,15 @@ public final class GuichetManager {
     /** Ouvre le formulaire du Greffier. Le contenu dépend du dossier et de la fin obtenue. */
     public static void openDesk(ServerPlayer player) {
         if (!isInGuichet(player)) return;
+        // Le Greffier n'a pas fini de parler, ou le contrat de prêt attend une signature.
+        if (ArrivalScene.isPlaying(player)) {
+            player.sendSystemMessage(Component.translatable("sursis.arrival.wait").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+            return;
+        }
+        if (state(player).contractPending()) {
+            ArrivalScene.openContract(player, DebtManager.get(player).deaths() <= 1);
+            return;
+        }
         SoulDebt debt = DebtManager.get(player);
         GuichetState state = state(player);
         Ending ending = FateManager.ending(player);
@@ -259,11 +273,22 @@ public final class GuichetManager {
             HelpDesk.handle(player, action, payload);
             return true;
         }
+        boolean contract = path.startsWith("contract/");
         boolean desk = path.startsWith("desk/") || path.startsWith("final/");
         boolean auction = path.startsWith("auction/");
         boolean death = path.startsWith("death/");
-        if (!desk && !auction && !death) return false;
+        if (!contract && !desk && !auction && !death) return false;
         if (!isInGuichet(player)) return true; // un clic hors du Guichet est ignoré
+
+        if (contract) {
+            ArrivalScene.sign(player);
+            return true;
+        }
+        // Contrat pas encore signé : toute autre démarche ramène au contrat.
+        if (state(player).contractPending()) {
+            ArrivalScene.openContract(player, DebtManager.get(player).deaths() <= 1);
+            return true;
+        }
 
         if (death) {
             DeathFight.handle(player, action);
@@ -537,6 +562,11 @@ public final class GuichetManager {
     }
 
     /** Chaque formalité se conclut par un coup de tampon du Greffier. */
+    /** Le Greffier tamponne, pour une action qui ne passe pas par ce fichier (contrat de prêt). */
+    public static void stampNear(ServerPlayer player) {
+        stamp(player);
+    }
+
     private static void stamp(ServerPlayer player) {
         player.level().playSound(null, player.blockPosition(), SoundEvents.BOOK_PUT, SoundSource.PLAYERS, 1.0f, 0.6f);
         for (ClerkEntity clerk : player.level().getEntitiesOfClass(ClerkEntity.class, player.getBoundingBox().inflate(16))) clerk.stamp();

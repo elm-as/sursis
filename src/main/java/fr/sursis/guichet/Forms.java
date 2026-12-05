@@ -61,6 +61,11 @@ public final class Forms {
         show(player, new NoticeDialog(common(title, body), ok));
     }
 
+    /** Un formulaire qu'on ne peut pas fermer avec Échap : il faut cliquer sur le bouton. */
+    public static void mandatory(ServerPlayer player, Component title, List<DialogBody> body, ActionButton button) {
+        show(player, new NoticeDialog(new CommonDialogData(title, Optional.empty(), false, false, DialogAction.CLOSE, body, List.of()), button));
+    }
+
     private static void show(ServerPlayer player, Dialog dialog) {
         player.openDialog(Holder.direct(dialog));
     }

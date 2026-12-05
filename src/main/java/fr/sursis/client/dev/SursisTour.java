@@ -8,6 +8,7 @@ import fr.sursis.debt.DebtManager;
 import fr.sursis.death.DeathFight;
 import fr.sursis.death.DeathOffice;
 import fr.sursis.fate.FateManager;
+import fr.sursis.guichet.ArrivalScene;
 import fr.sursis.guichet.ClerkEntity;
 import fr.sursis.guichet.GuichetManager;
 import net.minecraft.world.item.ItemStack;
@@ -49,6 +50,7 @@ public final class SursisTour {
     private static @Nullable Mob subject;
     private static int walkTicks;
     private static float walkDir = 1f;
+    private static volatile boolean showHud;
 
     public static void enable() {
         Sursis.LOGGER.info("[Visite] Visite guidée activée");
@@ -91,6 +93,17 @@ public final class SursisTour {
 
         // Le Guichet : arrivée, comptoir, porte scellée, formulaires, puis le Bureau de la Mort.
         step(60, level -> GuichetManager.summon(firstPlayer(level)), "guichet_arrival");
+
+        // Scène d'arrivée après une mort : titre, paroles du Greffier, contrat obligatoire, puis comptoir.
+        step(5, level -> {
+            showHud = true;
+            ArrivalScene.start(firstPlayer(level), true);
+        }, null);
+        step(40, null, "arrival_title");
+        step(200, level -> GuichetManager.openDesk(firstPlayer(level)), "arrival_clerk_talk");
+        step(160, null, "arrival_contract");
+        step(30, level -> ArrivalScene.sign(firstPlayer(level)), "arrival_desk_after_sign");
+        step(5, level -> showHud = false, null);
         step(20, level -> look(level, new BlockPos(0, 64, -1), 180f, 10f), "guichet_desk");
         step(30, level -> GuichetManager.openDesk(firstPlayer(level)), "dialog_desk");
         step(30, level -> fr.sursis.item.LedgerItem.openRecord(firstPlayer(level)), "dialog_ledger");
@@ -163,7 +176,7 @@ public final class SursisTour {
         if (screen != null && !(screen instanceof net.minecraft.client.gui.screens.dialog.DialogScreen<?>)) return;
         // Le programme est préparé ici : au chargement du mod, les créatures ne sont pas encore enregistrées.
         if (STEPS.isEmpty()) plan();
-        if (!mc.gui.hud.isHidden()) mc.gui.hud.toggle();
+        if (mc.gui.hud.isHidden() == showHud) mc.gui.hud.toggle();
 
         if (walkTicks > 0 && subject != null) {
             walkTicks--;

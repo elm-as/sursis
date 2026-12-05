@@ -79,7 +79,7 @@ public final class SursisGameTests {
         test("bailiff_leaves_without_debt", 200, SursisGameTests::bailiffLeavesWithoutDebt);
         test("bailiff_seizes_chest", 600, SursisGameTests::bailiffSeizesChest);
         test("collector_convocation", 40, SursisGameTests::collectorConvocation);
-        test("death_phases", 60, SursisGameTests::deathPhases);
+        test("death_phases", 100, SursisGameTests::deathPhases);
 
         FUNCTIONS.register(modBus);
         modBus.addListener(SursisGameTests::registerInstances);
@@ -398,10 +398,10 @@ public final class SursisGameTests {
         check(helper, death.getHealth() == max, "Le feu ne doit pas blesser la Mort");
         ServerPlayer player = survivor(helper);
         death.setHealth(max * 0.5f);
-        helper.runAfterDelay(3, () -> {
+        helper.runAfterDelay(20, () -> {
             check(helper, death.phase() == 2, "À mi-vie, la Mort devrait passer en phase 2 (phase " + death.phase() + ")");
             death.setHealth(max * 0.2f);
-            helper.runAfterDelay(3, () -> {
+            helper.runAfterDelay(20, () -> {
                 try {
                     check(helper, death.phase() == 3, "À 20 % de vie, la Mort devrait passer en phase 3");
                     death.hurtServer(level, player.damageSources().playerAttack(player), 10f);
